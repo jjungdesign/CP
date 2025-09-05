@@ -1,0 +1,203 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: white;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Import Modal */
+.import-modal {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Upload Container */
+.upload-container {
+    margin-bottom: 20px;
+}
+
+.upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fafafa;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-area:hover {
+    border-color: #999;
+    background: #f5f5f5;
+}
+
+.upload-area.dragover {
+    border-color: #1a73e8;
+    background: #e3f2fd;
+    border-width: 3px;
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    margin-bottom: 20px;
+}
+
+.upload-icon i {
+    font-size: 24px;
+    color: #666;
+}
+
+.upload-text h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.upload-text p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.upload-formats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.upload-formats span {
+    font-size: 12px;
+    color: #666;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+}
+
+/* Loading Container */
+.loading-container {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.loading-spinner {
+    margin-bottom: 20px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #666;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Upload Loading State */
+.upload-area.loading {
+    border-color: #1a73e8;
+    background: #f8fbff;
+    cursor: default;
+}
+
+.upload-area.loading:hover {
+    border-color: #1a73e8;
+    background: #f8fbff;
+    transform: none;
+}
+
+.upload-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.upload-loading-state .loading-text p {
+    font-size: 14px;
+    color: #1a73e8;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+    width: 200px;
+    height: 4px;
+    background: rgba(26, 115, 232, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1a73e8, #4285f4);
+    border-radius: 2px;
+    width: 0%;
+    animation: slideProgress 2.5s ease-in-out infinite;
+}
+
+@keyframes slideProgress {
+    0% {
+        width: 0%;
+        transform: translateX(0);
+    }
+    50% {
+        width: 70%;
+        transform: translateX(0);
+    }
+    100% {
+        width: 100%;
+        transform: translateX(0);
+    }
+} 

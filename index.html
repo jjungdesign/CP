@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload file</title>
+    <link rel="stylesheet" href="welcome-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="import-modal">
+        <div class="modal-content">
+            <h2>Upload file</h2>
+            
+            <!-- Drag and Drop Container -->
+            <div class="upload-container" id="upload-container">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <p>Drag and drop from your desktop, or click to browse</p>
+                    </div>
+                    <div class="upload-formats">
+                        <span>.xlsx</span>
+                        <span>.xls</span>
+                        <span>.csv</span>
+                    </div>
+                    <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display: none;">
+                </div>
+            </div>
+            
+
+
+            <!-- Loading Animation -->
+            <div class="loading-container" id="loading-container" style="display: none;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                </div>
+                <div class="loading-text">
+                    <h3>Processing your file...</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="welcome.js"></script>
+</body>
+</html> 
