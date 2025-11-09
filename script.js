@@ -3,6 +3,8 @@ class Spreadsheet {
         this.rows = 20; // Fixed to 20 rows
         this.columns = 8;
         this.selectedCell = null;
+        this.selectedCells = []; // Initialize selectedCells array
+        this.currentCell = null; // Initialize currentCell
         this.columnWidths = {};
         this.cellData = {};
         this.appColumns = new Set();
@@ -185,15 +187,12 @@ class Spreadsheet {
             }
         });
 
-        // Version toggle buttons and column headers
+        // Version toggle buttons
         document.addEventListener('click', (e) => {
             if (e.target.closest('.version-btn')) {
                 const btn = e.target.closest('.version-btn');
                 const version = parseInt(btn.dataset.version);
                 this.switchVersion(version);
-            } else if (e.target.closest('.column-header')) {
-                const header = e.target.closest('.column-header');
-                this.selectColumn(header);
             }
         });
     }
